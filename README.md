@@ -202,6 +202,27 @@ bundle exec rake build
 
 `bin/console` starts an IRB session with Tama loaded.
 
+## Releasing
+
+Releases use RubyGems Trusted Publishing, so the repository does not store a long-lived RubyGems API key.
+
+Before the first release, create a pending trusted publisher at <https://rubygems.org/profile/oidc/pending_trusted_publishers> with:
+
+- Gem name: `tama-rb`
+- Repository owner: `upmaru`
+- Repository name: `tama-rb`
+- Workflow filename: `publish.yml`
+- GitHub environment: `release`
+
+Create the `release` environment in the GitHub repository settings. After updating `Tama::VERSION` and `CHANGELOG.md`, publish by pushing a matching version tag:
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+The first successful workflow run publishes the gem and converts the pending publisher into a trusted publisher. RubyGems organizations are currently in private beta; organization ownership requires beta access followed by transferring the published gem to the organization.
+
 ## License
 
 The gem is available under the MIT License.
