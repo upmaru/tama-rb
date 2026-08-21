@@ -217,8 +217,8 @@ Before the first release, create a pending trusted publisher at <https://rubygem
 Create the `release` environment in the GitHub repository settings. After updating `Tama::VERSION` and `CHANGELOG.md`, publish by pushing a matching version tag:
 
 ```sh
-git tag 0.1.0
-git push origin 0.1.0
+git tag v0.1.0
+git push origin v0.1.0
 ```
 
 The first successful workflow run publishes the gem and converts the pending publisher into a trusted publisher. RubyGems organizations are currently in private beta; organization ownership requires beta access followed by transferring the published gem to the organization.
