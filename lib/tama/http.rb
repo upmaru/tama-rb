@@ -43,7 +43,7 @@ module Tama
       connection.run_request(method, absolute_url(path), body, merged_headers(headers)) do |request|
         request.options.timeout = validate_timeout(timeout || @timeout)
         request.options.on_data = on_data if on_data
-        Array(query).each { |key, value| request.params[key] = value } if query
+        query&.each_pair { |key, value| request.params[key] = value }
       end
     rescue Error
       raise
@@ -64,6 +64,11 @@ module Tama
       else
         model.parse(data)
       end
+    end
+
+    def parse_body(response, model)
+      check_status!(response)
+      model.parse(parse_json(response.body))
     end
 
     def check_status!(response)

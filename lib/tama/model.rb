@@ -17,6 +17,7 @@ module Tama
           end
 
           values = fields.to_h { |field| [field, attributes.fetch(field, defaults.fetch(field, nil))] }
+          Tama::Model.validate!(values, required:, types:, name: self.class.name)
           super(**values)
         end
 
@@ -28,7 +29,6 @@ module Tama
             [field, value.nil? ? defaults.fetch(field, nil) : value]
           end
 
-          Tama::Model.validate!(values, required:, types:, name: name)
           new(**values)
         rescue Tama::Error::ParseError
           raise

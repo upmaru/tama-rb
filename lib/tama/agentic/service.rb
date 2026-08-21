@@ -25,7 +25,7 @@ module Tama
             headers:,
             timeout:
           )
-          @http.parse_data(response, Message)
+          @http.parse_body(response, Message)
         end
       end
 

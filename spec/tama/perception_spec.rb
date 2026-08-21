@@ -41,6 +41,13 @@ RSpec.describe Tama::Perception::Service do
     expect(client.perception.list_concepts("entity")).to eq([])
   end
 
+  it "requires query parameters to be a hash-like object" do
+    client = Tama::Client.new(base_url: "https://api.example.test/perception")
+
+    expect { client.perception.list_concepts("entity", query: "limit=10") }
+      .to raise_error(Tama::Error::ValidationError, /query/)
+  end
+
   it "rejects malformed concepts rather than inserting empty models" do
     client = Tama::Client.new(base_url: "https://api.example.test/perception")
     stub_request(:get, /concepts/).to_return(json_response(data: [{other: "bad"}]))
