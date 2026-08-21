@@ -47,4 +47,12 @@ RSpec.describe "Tama models" do
   it "rejects unknown constructor attributes" do
     expect { Tama::Neural::Space.new(other: true) }.to raise_error(Tama::Error::ValidationError, /Unknown/)
   end
+
+  it "validates direct model construction and collection element types" do
+    expect { Tama::Neural::Space.new(name: "Space", type: "neural") }
+      .to raise_error(Tama::Error::ValidationError, /required/)
+    expect do
+      Tama::Neural::Operation.parse(current_state: "pending", class_id: "class", node_ids: [1])
+    end.to raise_error(Tama::Error::ParseError, /node_ids/)
+  end
 end

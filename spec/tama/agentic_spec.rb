@@ -4,7 +4,7 @@ RSpec.describe Tama::Agentic::Service do
   let(:base_url) { "https://api.example.test/agentic" }
   let(:client) { Tama::Client.new(base_url:) }
 
-  it "creates a message with defaults and parses the response data model" do
+  it "creates a message with defaults and parses the top-level response model" do
     request = stub_request(:post, "#{base_url}/messages")
       .with(body: {
         stream: false,
@@ -14,19 +14,20 @@ RSpec.describe Tama::Agentic::Service do
           thread: {identifier: "thread-1", class: "thread"}
         }
       })
-      .to_return(json_response(data: {id: "id-1", identifier: "message-1", current_state: "created"}))
+      .to_return(json_response({id: "id-1", status: "sent", message: {identifier: "message-1"}}))
 
     message = client.agentic.create_message(message_params)
 
     expect(message).to be_a(Tama::Agentic::Message)
-    expect(message.current_state).to eq("created")
+    expect(message.status).to eq("sent")
+    expect(message.message).to eq("identifier" => "message-1")
     expect(request).to have_been_requested.once
   end
 
   it "accepts immutable parameter models" do
     params = Tama::Agentic::MessageParams.parse(message_params)
     stub_request(:post, "#{base_url}/messages")
-      .to_return(json_response(data: {id: "id-1", identifier: "message-1", current_state: "created"}))
+      .to_return(json_response(id: "id-1", identifier: "message-1", current_state: "created"))
 
     expect(client.agentic.create_message(params).identifier).to eq("message-1")
   end
