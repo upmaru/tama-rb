@@ -20,6 +20,7 @@ jobs:
           persist-credentials: false
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.2"
+          ruby-version: ruby
+          bundler: latest
           bundler-cache: true
       - uses: rubygems/release-gem@v1
